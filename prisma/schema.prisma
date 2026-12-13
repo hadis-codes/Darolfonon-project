@@ -1,0 +1,175 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Category {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  title       String
+  subtitle    String?
+  description String?
+  kind        String
+  icon        String?
+  order       Int       @default(0)
+  products    Product[]
+  createdAt   DateTime  @default(now())
+}
+
+model Product {
+  id              String      @id @default(cuid())
+  slug            String      @unique
+  name            String
+  subtitle        String?
+  description     String?
+  type            String
+  categoryId      String
+  category        Category    @relation(fields: [categoryId], references: [id])
+  price           Int
+  compareAtPrice  Int?
+  costPrice       Int         @default(0)
+  author          String?
+  publisher       String?
+  translator      String?
+  pages           Int?
+  coverType       String?
+  paperWeight     String?
+  tipSize         String?
+  inkType         String?
+  brand           String?
+  genre           String?
+  mood            String?
+  translationType String?
+  grade           String?
+  field           String?
+  subject         String?
+  resourceType    String?
+  purpose         String?
+  rating          Float       @default(4.5)
+  reviewCount     Int         @default(0)
+  soldCount       Int         @default(0)
+  stock           Int         @default(20)
+  isNew           Boolean     @default(false)
+  isFeatured      Boolean     @default(false)
+  isBestSeller    Boolean     @default(false)
+  tone            String      @default("jade")
+  pattern         String      @default("arch")
+  badge           String?
+  tags            String      @default("[]")
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+  reviews         Review[]
+  orderItems      OrderItem[]
+
+  @@index([type])
+  @@index([categoryId])
+  @@index([grade])
+  @@index([genre])
+  @@index([price])
+}
+
+model Review {
+  id            String       @id @default(cuid())
+  productId     String?
+  product       Product?     @relation(fields: [productId], references: [id], onDelete: Cascade)
+  bookTitle     String?
+  bookPublisher String?
+  summary       String?
+  authorName    String
+  body          String
+  rating        Int          @default(5)
+  likes         Int          @default(0)
+  isApproved    Boolean      @default(true)
+  isFeatured    Boolean      @default(false)
+  createdAt     DateTime     @default(now())
+  replies       ReviewReply[]
+
+  @@index([productId])
+}
+
+model ReviewReply {
+  id         String   @id @default(cuid())
+  reviewId   String
+  review     Review   @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+  authorName String
+  role       String   @default("seller")
+  body       String
+  createdAt  DateTime @default(now())
+}
+
+model Order {
+  id             String      @id @default(cuid())
+  code           String      @unique
+  customerName   String
+  phone          String
+  email          String?
+  province       String
+  city           String
+  address        String
+  postalCode     String?
+  note           String?
+  shippingMethod String
+  shippingCost   Int
+  subtotal       Int
+  discount       Int         @default(0)
+  total          Int
+  couponCode     String?
+  paymentMethod  String      @default("mock")
+  paymentStatus  String      @default("unpaid")
+  paymentRef     String?
+  status         String      @default("pending")
+  items          OrderItem[]
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+
+  @@index([status])
+  @@index([createdAt])
+}
+
+model OrderItem {
+  id       String  @id @default(cuid())
+  orderId  String
+  order    Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId String?
+  product  Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  name     String
+  slug     String
+  price    Int
+  cost     Int    @default(0)
+  quantity Int
+  tone     String @default("jade")
+  pattern  String @default("arch")
+}
+
+model Coupon {
+  id         String   @id @default(cuid())
+  code       String   @unique
+  percent    Int
+  maxDiscount Int?
+  minSubtotal Int?
+  isActive   Boolean  @default(true)
+  createdAt  DateTime @default(now())
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         String   @default("accountant")
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+}
+
+model ActivityLog {
+  id        String   @id @default(cuid())
+  actor     String
+  action    String
+  entity    String
+  detail    String?
+  createdAt DateTime @default(now())
+}
