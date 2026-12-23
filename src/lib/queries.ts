@@ -2,12 +2,7 @@ import "server-only";
 import type { Prisma, Product, Review } from "@prisma/client";
 import { prisma } from "@/lib/db";
 import { filterGroupLabels, filterGroupsByType } from "@/lib/constants";
-import type {
-  FunnelGroup,
-  ProductQuery,
-  ProductView,
-  ReviewView,
-} from "@/lib/types";
+import type { FunnelGroup, ProductQuery, ProductView, ReviewView } from "@/lib/types";
 import { discountPercent } from "@/lib/utils";
 
 export function productToView(product: Product): ProductView {
@@ -18,7 +13,9 @@ export function productToView(product: Product): ProductView {
   };
 }
 
-export function reviewToView(review: Review & { replies: { id: string; authorName: string; role: string; body: string; createdAt: Date }[] }): ReviewView {
+export function reviewToView(
+  review: Review & { replies: { id: string; authorName: string; role: string; body: string; createdAt: Date }[] }
+): ReviewView {
   return {
     ...review,
     createdAt: review.createdAt.toISOString(),
@@ -53,7 +50,9 @@ function buildWhere(query: ProductQuery): Prisma.ProductWhereInput {
 
   for (const field of arrayFields) {
     const values = query[field];
-    if (values?.length) where[field] = { in: values };
+    if (values && values.length > 0) {
+      where[field] = { in: values };
+    }
   }
 
   if (typeof query.minPrice === "number" || typeof query.maxPrice === "number") {
@@ -146,7 +145,7 @@ export async function getFacetGroups(type: string): Promise<FunnelGroup[]> {
     const counts = new Map<string, number>();
     for (const product of products) {
       const value = product[key as keyof typeof product] as string | null;
-      if (value) counts.set(value, (counts.get(value) ?? 0) + 1);
+      if (value?.trim()) counts.set(value.trim(), (counts.get(value.trim()) ?? 0) + 1);
     }
     const options = [...counts.entries()]
       .map(([value, count]) => ({ value, label: value, count }))
@@ -187,10 +186,10 @@ export async function getProductPageData(slug: string) {
   const candidates = await prisma.product.findMany({
     where: {
       id: { not: product.id },
-      type: { in: relatedTypes[product.type] ?? ["art"] },
+      type: { in: relatedTypes[product.type] ?? ["stationery", "art"] },
     },
     orderBy: [{ soldCount: "desc" }],
-    take: 24,
+    take: 16,
   });
 
   const parseTags = (value: string | null): string[] => {
@@ -200,32 +199,17 @@ export async function getProductPageData(slug: string) {
       return [];
     }
   };
+
   const ownTags = new Set(parseTags(product.tags));
-
-  const complementTagsByPurpose: Record<string, string[]> = {
-    "پلنر و دفتر یادداشت": ["استیکر", "بوکمارک"],
-    "ژورنال و یادداشت": ["استیکر", "بوکمارک"],
-    "نوشتن روزانه": ["دفتر", "پلنر"],
-    "هایلایت و مطالعه": ["بوکمارک", "استیکر"],
-  };
-  const complementTags = new Set(complementTagsByPurpose[product.purpose ?? ""] ?? []);
-
   const related = candidates
     .map((item) => {
       const itemTags = parseTags(item.tags);
-      const sharedTags = itemTags.filter((tag) => ownTags.has(tag)).length;
-      const complementMatches = itemTags.filter((tag) => complementTags.has(tag)).length;
-      const score =
-        (item.type === product.type ? 4 : 0) +
-        sharedTags * 3 +
-        complementMatches * 5 +
-        Number(item.isFeatured) * 2 +
-        item.soldCount / 1000;
-      return { item, score };
+      const shared = itemTags.filter((t) => ownTags.has(t)).length;
+      return { item, score: shared * 3 + (item.isFeatured ? 2 : 0) + item.soldCount / 1000 };
     })
     .sort((a, b) => b.score - a.score)
     .slice(0, 4)
-    .map(({ item }) => item);
+    .map((r) => r.item);
 
   return {
     product: productToView(product),
@@ -257,15 +241,20 @@ export async function getHomeData() {
     .sort((a, b) => discountPercent(b.price, b.compareAtPrice) - discountPercent(a.price, a.compareAtPrice))
     .slice(0, 8);
 
+  const bestsellers = [...products].sort((a, b) => b.soldCount - a.soldCount).slice(0, 8);
+
   const sellerPickSlugs = ["meltat-eshq", "planner-roozane-panter", "zist-jaame-konkur-kheilisabz"];
+  const sellerPicks = sellerPickSlugs
+    .map((slug) => products.find((p) => p.slug === slug))
+    .filter((p): p is Product => Boolean(p))
+    .map(productToView);
+
+  const fallbackSellerPicks = sellerPicks.length > 0 ? sellerPicks : products.slice(0, 3).map(productToView);
 
   return {
     newest: products.slice(0, 16).map(productToView),
     deals: deals.map(productToView),
-    bestsellers: [...products]
-      .sort((a, b) => b.soldCount - a.soldCount)
-      .slice(0, 8)
-      .map(productToView),
+    bestsellers: bestsellers.map(productToView),
     educational: products
       .filter((p) => p.type === "educational")
       .sort((a, b) => Number(b.isBestSeller) - Number(a.isBestSeller) || b.soldCount - a.soldCount)
@@ -281,28 +270,28 @@ export async function getHomeData() {
       .sort((a, b) => b.soldCount - a.soldCount)
       .slice(0, 4)
       .map(productToView),
-    sellerPicks: sellerPickSlugs
-      .map((slug) => products.find((p) => p.slug === slug))
-      .filter(Boolean)
-      .map((p) => productToView(p!)),
+    sellerPicks: fallbackSellerPicks,
     reviews,
     counts: Object.fromEntries(counts.map((c) => [c.type, c._count])) as Record<string, number>,
     totalProducts: products.length,
   };
 }
 
-export async function getSearchProducts(q: string, limit = 8) {
-  if (!q.trim()) return [];
+export async function getSearchProducts(q: string, limit = 8): Promise<ProductView[]> {
+  const query = q.trim();
+  if (!query) return [];
   const products = await prisma.product.findMany({
-    where: buildWhere({ q }),
+    where: buildWhere({ q: query }),
     orderBy: [{ soldCount: "desc" }],
     take: limit,
   });
   return products.map(productToView);
 }
 
-export async function getWishlistProducts(ids: string[]) {
+export async function getWishlistProducts(ids: string[]): Promise<ProductView[]> {
   if (!ids.length) return [];
-  const products = await prisma.product.findMany({ where: { id: { in: ids } } });
+  const products = await prisma.product.findMany({
+    where: { id: { in: ids } },
+  });
   return products.map(productToView);
 }

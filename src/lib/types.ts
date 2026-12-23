@@ -3,6 +3,15 @@ import type { Product } from "@prisma/client";
 export type ProductView = Omit<Product, "createdAt" | "updatedAt"> & {
   createdAt: string;
   updatedAt: string;
+  image?: string | null;
+};
+
+export type ReviewReplyView = {
+  id: string;
+  authorName: string;
+  role: string;
+  body: string;
+  createdAt: string;
 };
 
 export type ReviewView = {
@@ -18,17 +27,20 @@ export type ReviewView = {
   isApproved: boolean;
   isFeatured: boolean;
   createdAt: string;
-  replies: {
-    id: string;
-    authorName: string;
-    role: string;
-    body: string;
-    createdAt: string;
-  }[];
+  replies: ReviewReplyView[];
 };
 
-export type FunnelOption = { value: string; label: string; count: number };
-export type FunnelGroup = { key: string; label: string; options: FunnelOption[] };
+export type FunnelOption = {
+  value: string;
+  label: string;
+  count: number;
+};
+
+export type FunnelGroup = {
+  key: string;
+  label: string;
+  options: FunnelOption[];
+};
 
 export type CartItem = {
   id: string;

@@ -1,19 +1,19 @@
 export const SITE = {
   name: "دارالفنون",
-  tagline: "کتاب، تحریر و هنر",
+  tagline: "فروشگاه کتاب، لوازم‌التحریر و هنر",
   description:
-    "دارالفنون؛ فروشگاه کتاب، لوازم‌التحریر و لوازم هنری. از مهد کودک تا دانشگاه، برای هر مسیر یادگیری و هر لحظه‌ی خلق کردن.",
+    "دارالفنون؛ انتخابی شایسته برای اهل قلم و اندیشه. مرجع تخصصی کتاب‌های عمومی، منابع جامع کمک‌درسی، لوازم‌التحریر و وسایل تخصصی هنری.",
   phone: "۰۲۱-۶۶۴۰۱۲۳۴",
   phoneHref: "tel:+982166401234",
-  mobile: "۰۹۱۲-۲۳۴-۵۶۷۸",
+  mobile: "۰۹۱۲۲۳۴۵۶۷۸",
   mobileHref: "tel:+989122345678",
-  email: "hello@darolfonon.ir",
+  email: "info@darolfonon.ir",
   address: "تهران، خیابان انقلاب، روبه‌روی دانشگاه تهران، پلاک ۱۴۰۵",
-  hours: "شنبه تا پنجشنبه، ۹ صبح تا ۸ شب",
-  instagram: "https://instagram.com/hadis.carbon",
-  instagramHandle: "@hadis.carbon",
+  hours: "شنبه تا پنجشنبه: ۹:۰۰ الی ۲۰:۳۰",
+  instagram: "https://instagram.com/darolfonon_store",
+  instagramHandle: "@darolfonon_store",
   rubika: "https://web.rubika.ir/",
-  eitaa: "https://eitaa.com/hadis.carbon",
+  eitaa: "https://eitaa.com/darolfonon",
 };
 
 export type CategoryKind = "educational" | "book" | "stationery" | "art";
@@ -27,7 +27,11 @@ export type CategoryMeta = {
   href: string;
   color: string;
   soft: string;
+  accent: string;
+  softBg: string;
+  badgeBg: string;
   icon: string;
+  aspectRatio: string;
   features: string[];
 };
 
@@ -36,13 +40,17 @@ export const categories: CategoryMeta[] = [
     slug: "educational",
     title: "کتاب‌های کمک‌درسی",
     shortTitle: "کمک‌درسی",
-    subtitle: "از دبستان تا کنکور",
+    subtitle: "از دبستان تا آزمون سراسری",
     description:
       "مسیر یادگیری را با منابع درست، کوتاه‌تر کن. درس‌نامه، تست، جمع‌بندی و کار و تمرین برای پایه‌ها و رشته‌های نظام آموزشی ایران.",
     href: "/shop/educational",
     color: "from-[#0c513f] to-[#1f7a61]",
-    soft: "bg-[#e8f1eb] dark:bg-[#102d25]",
+    soft: "bg-[#edf4f0] dark:bg-[#122b22]",
+    accent: "text-emerald-800 dark:text-emerald-300",
+    softBg: "bg-[#edf4f0] dark:bg-[#122b22]",
+    badgeBg: "bg-emerald-100 text-emerald-900 dark:bg-emerald-950/80 dark:text-emerald-300",
     icon: "Bookmark",
+    aspectRatio: "aspect-[3/4]",
     features: ["ابتدایی و متوسطه", "تجربی، ریاضی، انسانی", "درس‌نامه و تست"],
   },
   {
@@ -54,8 +62,12 @@ export const categories: CategoryMeta[] = [
       "از رمان و شعر تا روان‌شناسی و تاریخ. کتاب‌هایی که با دقت انتخاب شده‌اند تا در قفسه‌ی شما بمانند و دوباره خوانده شوند.",
     href: "/shop/books",
     color: "from-[#1b3a5a] to-[#315d82]",
-    soft: "bg-[#e9eef3] dark:bg-[#142331]",
+    soft: "bg-[#edf3f8] dark:bg-[#142637]",
+    accent: "text-sky-900 dark:text-sky-300",
+    softBg: "bg-[#edf3f8] dark:bg-[#142637]",
+    badgeBg: "bg-sky-100 text-sky-900 dark:bg-sky-950/80 dark:text-sky-300",
     icon: "LibraryBig",
+    aspectRatio: "aspect-[3/4]",
     features: ["رمان و کلاسیک", "روان‌شناسی و موفقیت", "تاریخ و فلسفه"],
   },
   {
@@ -67,8 +79,12 @@ export const categories: CategoryMeta[] = [
       "دفتر، خودکار، مداد و ابزارهایی که نوشتن را دلچسب‌تر می‌کنند. انتخابی برای مدرسه، دانشگاه و میز کار خلاق.",
     href: "/shop/stationery",
     color: "from-[#7a5b21] to-[#b28a3f]",
-    soft: "bg-[#f6f0e3] dark:bg-[#2b2415]",
+    soft: "bg-[#faf4e9] dark:bg-[#2c2214]",
+    accent: "text-amber-900 dark:text-amber-300",
+    softBg: "bg-[#faf4e9] dark:bg-[#2c2214]",
+    badgeBg: "bg-amber-100 text-amber-900 dark:bg-amber-950/80 dark:text-amber-300",
     icon: "PencilRuler",
+    aspectRatio: "aspect-square",
     features: ["دفتر و پلنر", "نوشت‌افزار حرفه‌ای", "ابزار مطالعه"],
   },
   {
@@ -80,8 +96,12 @@ export const categories: CategoryMeta[] = [
       "آبرنگ، گواش، بوم و قلم‌مو. هر چیزی که برای خلق یک اثر تازه لازم داری، از برندهای معتبر تا انتخاب‌های مقرون‌به‌صرفه.",
     href: "/shop/art",
     color: "from-[#6d2f46] to-[#a34d67]",
-    soft: "bg-[#f5e9ed] dark:bg-[#2d1b23]",
+    soft: "bg-[#f9eef1] dark:bg-[#311922]",
+    accent: "text-rose-900 dark:text-rose-300",
+    softBg: "bg-[#f9eef1] dark:bg-[#311922]",
+    badgeBg: "bg-rose-100 text-rose-900 dark:bg-rose-950/80 dark:text-rose-300",
     icon: "Palette",
+    aspectRatio: "aspect-square",
     features: ["آبرنگ و گواش", "ست‌های طراحی", "بوم و قلم‌مو"],
   },
 ];
@@ -108,46 +128,46 @@ export const shopUrlByType: Record<string, string> = {
 };
 
 export const navLinks = [
-  { href: "/", label: "خانه" },
+  { href: "/", label: "صفحه اصلی" },
   { href: "/shop/educational", label: "کمک‌درسی" },
-  { href: "/shop/books", label: "کتاب" },
-  { href: "/shop/stationery", label: "تحریر" },
-  { href: "/shop/art", label: "هنر" },
-  { href: "/community", label: "باشگاه کتاب‌خوان‌ها" },
+  { href: "/shop/books", label: "کتاب عمومی" },
+  { href: "/shop/stationery", label: "نوشت‌افزار" },
+  { href: "/shop/art", label: "لوازم هنری" },
+  { href: "/community", label: "حلقه کتاب‌خوان‌ها" },
 ];
 
 export const grades = [
   "پیش‌دبستانی",
-  "اول",
-  "دوم",
-  "سوم",
-  "چهارم",
-  "پنجم",
-  "ششم",
-  "هفتم",
-  "هشتم",
-  "نهم",
-  "دهم",
-  "یازدهم",
-  "دوازدهم",
-  "کنکور",
+  "پایه اول",
+  "پایه دوم",
+  "پایه سوم",
+  "پایه چهارم",
+  "پایه پنجم",
+  "پایه ششم",
+  "پایه هفتم",
+  "پایه هشتم",
+  "پایه نهم",
+  "پایه دهم",
+  "پایه یازدهم",
+  "پایه دوازدهم",
+  "جامع و کنکور",
 ];
 
-export const fields = ["ابتدایی", "متوسطه اول", "تجربی", "ریاضی", "انسانی", "فنی و حرفه‌ای"];
+export const fields = ["ابتدایی", "متوسطه اول", "علوم تجربی", "ریاضی و فیزیک", "علوم انسانی", "فنی و حرفه‌ای"];
 
 export const filterGroupLabels: Record<string, { label: string; order: number }> = {
-  field: { label: "مقطع / رشته", order: 1 },
+  field: { label: "شاخه / رشته تحصیلی", order: 1 },
   grade: { label: "پایه تحصیلی", order: 2 },
-  subject: { label: "درس", order: 3 },
-  resourceType: { label: "نوع منبع", order: 4 },
+  subject: { label: "عنوان درس", order: 3 },
+  resourceType: { label: "نوع منبع آموزشی", order: 4 },
   publisher: { label: "ناشر", order: 5 },
-  genre: { label: "ژانر", order: 1 },
-  translationType: { label: "ترجمه یا تألیف", order: 2 },
+  genre: { label: "موضوع و ژانر", order: 1 },
+  translationType: { label: "اصالت اثر (تألیف/ترجمه)", order: 2 },
   mood: { label: "حال‌وهوای کتاب", order: 3 },
-  author: { label: "نویسنده", order: 4 },
-  brand: { label: "برند", order: 1 },
-  purpose: { label: "کاربرد", order: 2 },
-  tipSize: { label: "ضخامت نوک", order: 3 },
+  author: { label: "پدیدآورنده", order: 4 },
+  brand: { label: "برند سازنده", order: 1 },
+  purpose: { label: "کاربری محصول", order: 2 },
+  tipSize: { label: "ضخامت نوشتاری", order: 3 },
   inkType: { label: "نوع جوهر", order: 4 },
   paperWeight: { label: "گرماژ کاغذ", order: 5 },
 };
@@ -161,24 +181,24 @@ export const filterGroupsByType: Record<string, string[]> = {
 };
 
 export const priceRanges = [
-  { label: "زیر ۲۰۰ هزار تومان", min: 0, max: 200000 },
-  { label: "۲۰۰ تا ۵۰۰ هزار تومان", min: 200000, max: 500000 },
-  { label: "۵۰۰ هزار تا ۱ میلیون", min: 500000, max: 1000000 },
-  { label: "بالای ۱ میلیون تومان", min: 1000000, max: 5000000 },
+  { label: "کمتر از ۲۵۰ هزار تومان", min: 0, max: 250000 },
+  { label: "۲۵۰ تا ۵۰۰ هزار تومان", min: 250000, max: 500000 },
+  { label: "۵۰۰ هزار تا ۱ میلیون تومان", min: 500000, max: 1000000 },
+  { label: "بیش از ۱ میلیون تومان", min: 1000000, max: 10000000 },
 ];
 
 export const sortOptions = [
-  { value: "newest", label: "جدیدترین" },
-  { value: "popular", label: "پرفروش‌ترین" },
-  { value: "rating", label: "بیشترین امتیاز" },
-  { value: "price-asc", label: "ارزان‌ترین" },
-  { value: "price-desc", label: "گران‌ترین" },
+  { value: "newest", label: "تازه‌ترین‌ها" },
+  { value: "popular", label: "پرفروش‌ترین‌ها" },
+  { value: "rating", label: "محبوب‌ترین دیدگاه‌ها" },
+  { value: "price-asc", label: "مناسب‌ترین قیمت" },
+  { value: "price-desc", label: "بالاترین قیمت" },
 ];
 
 export const educationStages = [
   {
-    title: "ابتدایی",
-    subtitle: "پایه اول تا ششم",
+    title: "دوره ابتدایی",
+    subtitle: "پایه‌های اول تا ششم",
     grades: ["اول", "دوم", "سوم", "چهارم", "پنجم", "ششم"],
     icon: "Sprout",
     tone: "jade",
@@ -186,7 +206,7 @@ export const educationStages = [
   },
   {
     title: "متوسطه اول",
-    subtitle: "پایه هفتم تا نهم",
+    subtitle: "پایه‌های هفتم تا نهم",
     grades: ["هفتم", "هشتم", "نهم"],
     icon: "Compass",
     tone: "gold",
@@ -194,15 +214,15 @@ export const educationStages = [
   },
   {
     title: "متوسطه دوم",
-    subtitle: "تجربی، ریاضی، انسانی",
+    subtitle: "تجربی، ریاضی و انسانی",
     grades: ["دهم", "یازدهم", "دوازدهم"],
     icon: "GraduationCap",
     tone: "navy",
-    href: `/shop/educational?field=${["تجربی", "ریاضی", "انسانی", "فنی و حرفه‌ای"].map(encodeURIComponent).join(",")}`,
+    href: `/shop/educational?field=${["تجربی", "ریاضی", "انسانی"].map(encodeURIComponent).join(",")}`,
   },
   {
-    title: "کنکور",
-    subtitle: "جمع‌بندی و تست",
+    title: "کنکور سراسری",
+    subtitle: "کتاب‌های جامع و جمع‌بندی",
     grades: ["کنکور"],
     icon: "Target",
     tone: "rose",
@@ -211,15 +231,13 @@ export const educationStages = [
 ];
 
 export const bookGenres = [
-  "رمان",
-  "روان‌شناسی",
-  "موفقیت",
-  "فلسفه",
-  "تاریخ",
-  "کلاسیک",
-  "شعر",
+  "ادبیات داستانی و رمان",
+  "روان‌شناسی و خودیاری",
+  "فلسفه و علوم انسانی",
+  "تاریخ و فرهنگ",
+  "شعر و ادب کهن",
   "کودک و نوجوان",
-  "دانشگاهی",
+  "دانشگاهی و تخصصی",
 ];
 
 export const stationeryIcons = [
